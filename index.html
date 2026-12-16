@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Open When Letters</title>
+
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+
+    <body>
+<div id="welcome">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+    #welcome { position: fixed; inset: 0; z-index: 999; display: flex; overflow: auto; padding: 20px;
+      background-color: #fbf0ec;
+      background-image: linear-gradient(90deg, rgba(232,100,100,.4) 50%, transparent 50%),
+                        linear-gradient(rgba(232,100,100,.4) 50%, transparent 50%);
+      background-size: 150px 150px; }
+    #welcome .card { margin: auto; width: min(560px, 100%); padding: 30px 20px 40px; text-align: center;
+      background: #ffecee; border-radius: 40px; color: #4a2a2a; }
+    #welcome h1 { margin: 0; font: 400 clamp(2.6rem, 10vw, 4rem) 'Pinyon Script', cursive; }
+    #welcome img { display: block; width: min(320px, 90%); margin: 10px auto 24px; }
+    #welcome button { font: 1.2rem monospace; color: white; background: #e8708f; border: 3px dashed white;
+      outline: 5px solid #e8708f; border-radius: 50px; padding: 14px 34px; cursor: pointer; }
+  </style>
+
+  <div class="card">
+    <h1>For my favorite person</h1>
+    <p>Merry Christmas Geoffrey❤️</p>
+    <img src="images/cats.gif" alt="Pizza cat and black cat" style="transform: none !important;">
+    <button id="openButton" onclick="document.getElementById('welcome').remove(); document.getElementById('homeMusic').play();">Tap to open 💌</button>
+  </div>
+</div>
+
+<script>
+  // moving cats
+  document.getElementById('ourCats').animate(
+    [{ transform: 'translateY(0) rotate(-3deg)' },
+     { transform: 'translateY(-14px) rotate(3deg)' }],
+    { duration: 700, direction: 'alternate', iterations: Infinity }
+  );
+
+  // flying hearts
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('span');
+    heart.textContent = '♥';
+    heart.style.cssText = `position:fixed; bottom:-50px; pointer-events:none; color:#e8577a;
+      left:${Math.random() * 95}%; font-size:${18 + Math.random() * 30}px;`;
+    document.getElementById('welcome').appendChild(heart);
+    heart.animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(-120vh)' }],
+      { duration: 4000 + Math.random() * 4000, delay: Math.random() * 4000, iterations: Infinity }
+    );
+  }
+
+  // our song (added only if the page doesn't have it yet)
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('homeMusic')) {
+      document.body.insertAdjacentHTML('beforeend',
+        '<audio id="homeMusic" src="music/our-song.mp3" loop></audio>');
+    }
+  });
+</script>
+      <main class="home">
+        <h1>Open When...</h1>
+        <p>Pick an envelope.</p>
+
+        <section class="envelope-grid">
+            <a href="letter.html?letter=miss-you" class="envelope">
+                <img src="images/miss-you.png" alt="Open When You Miss Me" />
+                <p>You Miss Me</p>
+            </a>
+            <a href="letter.html?letter=bad-day" class="envelope">
+                <img src="images/bad-day.png" alt="Open When You're Having A Bad Day" />
+                <p>You're Having A Bad Day</p>
+            </a>
+            <a href="letter.html?letter=need-a-hug" class="envelope">
+                <img src="images/need-a-hug.png" alt="Open When You Need A Hug" />
+                <p>You Need A Hug</p>
+            </a>
+            <a href="letter.html?letter=cant-sleep" class="envelope">
+                <img src="images/cant-sleep.png" alt="Open When You Can't Sleep" />
+                <p>You Can't Sleep</p>
+            </a>
+            <a href="letter.html?letter=love-you" class="envelope">
+                <img src="images/love-you.png" alt="Open When You Need To Know I Love You" />
+                <p>You Need Reassurance</p>
+            </a>
+            <a href="letter.html?letter=we-fight" class="envelope">
+                <img src="images/we-fight.png" alt="Open When We Have A Fight" />
+                <p>We're Having A Fight</p>
+            </a>
+    
+        </section>
+      </main>
+      <audio id="homeMusic" loop>
+        <source src="music/our-song.mp3" type="audio/mpeg">
+      </audio>
+      <script src="script.js"></script>
+      <script>
+        if (location.hash === '#envelopes') {
+             document.getElementById('welcome')?.remove();
+  }
+</script>
+<script>
+(() => {
+  const welcome = document.getElementById('welcome');
+  const button = document.getElementById('openButton');
+
+  // snow and hint go INSIDE the front page, so they disappear with it
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999;';
+  const hint = document.createElement('p');
+  hint.textContent = 'tap anywhere for music 🎵';
+  hint.style.cssText = 'position:fixed; bottom:10px; left:0; width:100%; text-align:center; font-family:monospace; color:#4a2328;';
+  welcome.append(canvas, hint);
+
+  // ---------- SNOW ----------
+  const pen = canvas.getContext('2d');
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize();
+  addEventListener('resize', resize);
+
+  const flakes = Array.from({ length: 100 }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 3 + 2,
+    speed: Math.random() + 0.5
+  }));
+
+  function snow() {
+    if (!canvas.isConnected) return; // front page is gone
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    pen.fillStyle = 'white';
+    pen.shadowColor = '#d9607e';
+    pen.shadowBlur = 5;
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += Math.sin(f.y / 40) * 0.5;
+      if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      pen.beginPath();
+      pen.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      pen.fill();
+    }
+    requestAnimationFrame(snow);
+  }
+  snow();
+
+  // ---------- JINGLE BELLS ----------
+  const N = { C:523, D:587, E:659, F:698, G:784 };
+  const start = "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ";
+  const song = (start + "E1 D1 D1 E1 D2 G2 " + start + "G1 G1 F1 D1 C4").split(" ");
+
+  let audio, timer, i = 0;
+
+  function playNote() {
+    const note = song[i];
+    const length = Number(note.slice(1)) * 0.3;
+    const osc = audio.createOscillator();
+    const vol = audio.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = N[note[0]];
+    vol.gain.setValueAtTime(0.2, audio.currentTime);
+    vol.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + length);
+    osc.connect(vol).connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + length);
+    i = (i + 1) % song.length;
+    timer = setTimeout(playNote, length * 1000);
+  }
+
+    function startMusic(event) {
+    if (event && event.target === button) return;
+    if (!audio) audio = new AudioContext();
+    audio.resume().then(() => {
+      if (!timer) { playNote(); hint.remove(); }
+    });
+  }
+  document.addEventListener('click', startMusic);
+  startMusic(); // try to play right away
+
+  // when he opens: stop Jingle Bells
+  button.addEventListener('click', () => {
+    clearTimeout(timer);
+    if (audio) audio.close();
+    document.removeEventListener('click', startMusic);
+  });
+})();
+</script>
+  <script src="cute.js"></script>
+  </body>
+</html>
