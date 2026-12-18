@@ -32,7 +32,7 @@ const letters = {
     "we-fight": {
         title: "Open When <br> We're Having A Fight",
         message:
-            "This is the hardest part of all. I know sometimes things don't come easily between us. Sometimes I hurt you, and sometimes you hurt me. We don't always think alike or see things from the same perspective. We have very different personalities, and sometimes we clash more than we'd like to admit. But no matter how different we are, I don't want us to forget that we're on the same team. I don't want us to become enemies just because we're having a difficult moment. I want us to listen, understand each other, and learn from our mistakes. I know we won't always get everything right, but I hope we can keep treating each other with love and respect, even when we're upset. I love you, and I don't want one difficult day to make us forget all the good things we share ❤️"
+            "This is the hardest part of all. I know things won't always come easily between us. There will be misunderstandings, disagreements, disappointments, and moments when we might question things between us. We won't always see eye to eye, and sometimes we may unintentionally hurt each other. But when those difficult moments come, I hope we don't give up on each other so easily. I hope we can always talk things through, listen to one another, and try to understand rather than assume. I want us to learn from our mistakes, grow together, and never lose the love and respect we have for each other. I love you babe and I'll always choose you, even when things aren't perfect. We're a team babe ❤️"
     },
 };
 
